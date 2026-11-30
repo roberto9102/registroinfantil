@@ -9,5 +9,4 @@ from .serializers import UsuarioSerializer
 class UsuarioViewSet(viewsets.ModelViewSet):
     queryset = Usuario.objects.select_related('personal','madre').all()
     serializer_class = UsuarioSerializer
-
     permission_classes = [EsSupervisor]

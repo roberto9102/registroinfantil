@@ -738,7 +738,7 @@ class NinosTests(APITestCase):
         )
 
         response2 = self.client.get(
-            f'/api/ninos/{self.nino2}/',
+            f'/api/ninos/{self.nino2.id}/',
             format="json"
         )
 
@@ -979,9 +979,14 @@ class VacunasTests(APITestCase):
             edad_recomendada_meses = "2"
         )
 
+        self.tipovacuna4 = TipoVacuna.objects.create(
+            nombre = "Gripe",
+            edad_recomendada_meses = "4"
+        )
+
         self.vacuna = Vacuna.objects.create(
             nino = self.nino3,
-            tipo_vacuna = self.tipovacuna3,
+            tipo_vacuna = self.tipovacuna4,
             personal = self.personal
         )
 
@@ -993,7 +998,7 @@ class VacunasTests(APITestCase):
 
         self.vacuna4 = Vacuna.objects.create(
             nino = self.nino2,
-            tipo_vacuna = self.tipovacuna2,
+            tipo_vacuna = self.tipovacuna4,
             personal = self.personal2
         )
 
@@ -1037,7 +1042,7 @@ class VacunasTests(APITestCase):
         
         datos2 = {
             'nino' : self.nino2.id,
-            'tipo_vacuna' : self.tipovacuna2.id,
+            'tipo_vacuna' : self.tipovacuna.id,
         }
 
         response = self.client.post(
@@ -1085,13 +1090,13 @@ class VacunasTests(APITestCase):
         response2 = self.client.patch(
             f'/api/vacunas/{self.vacuna.id}/',
             {
-            'nombre' : 'carlos'
+            'tipo_vacuna' : self.tipovacuna.id
             },
             format="json"
         )
         
         response3 = self.client.delete(
-            f'/api/vacunas/{self.nino.id}/',
+            f'/api/vacunas/{self.vacuna.id}/',
             format="json"
         )
 
