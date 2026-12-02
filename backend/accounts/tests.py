@@ -50,7 +50,7 @@ class UsuarioTests(APITestCase):
             localidad=self.localidad
         )
 
-        self.familiar4 = Madre.objects.create(
+        self.familiar5 = Madre.objects.create(
             nombre="Maria ",
             cui="90128712",
             fecha_nacimiento="2000-02-23",
@@ -175,15 +175,15 @@ class UsuarioTests(APITestCase):
         self.client.force_authenticate(user=self.usuario_supervisor)
 
         datos = {            
-            'username' : 'familiar',
+            'username' : 'familiar76543',
             'password' : 'fd18adc2491',
             'rol' : Usuario.Rol.FAMILIAR,
-            'madre' : self.familiar2.id,
+            'madre' : self.familiar5.id,
             'is_active' : True
         }
 
         datos2 = {            
-            'username' : 'personal',
+            'username' : 'personal654345',
             'password' : 'fd18adc2492',
             'rol' : Usuario.Rol.FAMILIAR,
             'personal' : self.personal2.id,
@@ -191,7 +191,7 @@ class UsuarioTests(APITestCase):
         }
 
         datos3 = {            
-            'username' : 'personla',
+            'username' : 'personla23456',
             'password' : 'fd18adc2493',
             'rol' : Usuario.Rol.PERSONAL_SALUD,
             'madre' : self.familiar4.id,
@@ -581,6 +581,35 @@ class UsuarioTests(APITestCase):
             status.HTTP_400_BAD_REQUEST
         )
 
+    def test_personal_no_puede_modificar_ni_crear_usuarios(self):
+        self.client.force_authenticate(user=self.usuario_personal)
+
+        post_resp = self.client.post(
+            '/api/usuarios/',
+            {
+                'username': 'nuevo_user_fail',
+                'password': 'PasswordValida123!',
+                'rol': Usuario.Rol.FAMILIAR,
+                'madre': self.familiar5.id,
+            },
+            format='json'
+        )
+
+        patch_resp = self.client.patch(
+            f'/api/usuarios/{self.usuario_familiar.id}/',
+            {'username': 'hackeado'},
+            format='json'
+        )
+        
+        delete_resp = self.client.delete(
+            f'/api/usuarios/{self.usuario_familiar.id}/',
+            format='json'
+        )
+
+        self.assertEqual(post_resp.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(patch_resp.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(delete_resp.status_code, status.HTTP_403_FORBIDDEN)
+        
 class JWTTests(APITestCase):
     def setUp(self):
         self.password = 'Prueba4335123SLocal123!'

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms'; 
-import { Auth } from '../../services/auth';
+import { AuthService } from '../../../services/accounts/auth';
 import { Router } from '@angular/router';
 
 @Component({
@@ -9,15 +9,16 @@ import { Router } from '@angular/router';
   styleUrl: './login.component.css',
   templateUrl: './login.component.html',
 })
+
 export class LoginComponent {
 
- constructor( private Auth: Auth,private Router: Router) {}
-  
+  private Auth = inject(AuthService)
+  private Router = inject(Router)
     username = '';
     password = '';
-    mensajeError = '';
-  iniciarSesion() {
+    mensajeError = signal<string | null > (null);
 
+  iniciarSesion() {
   this.Auth.login(
     this.username,
     this.password
@@ -26,11 +27,9 @@ export class LoginComponent {
       this.Auth.guardarTokens(tokens)
       this.Router.navigate(['/vacunas'])
     },
-
     error: (error) => {
-      this.mensajeError = 'Credenciales incorrectas';
+      this.mensajeError.set('Credenciales incorrectas');
     }
-
   });
 }
 }

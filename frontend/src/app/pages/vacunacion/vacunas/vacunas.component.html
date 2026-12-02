@@ -1,0 +1,27 @@
+<h1>Vacunas aplicadas</h1>
+
+@if(error()){
+  <p class = "error">{{error()}}</p>
+}
+
+@if(!error()){
+  <button type="submit" (click)="mostrarVacunas()">
+    mostrar vacunas
+  </button>
+<div class="grid" >
+      @for (vacuna of vacunas(); track vacuna.id) {
+        <div class="card">
+        <table>
+        <th><p>{{ vacuna.nino }}</p></th>
+        <th><p>{{ vacuna.nino_nombre }}</p></th>
+        <th><p>{{ vacuna.tipo_vacuna }}</p></th>
+        <th><p>{{ vacuna.vacuna_nombre }}</p></th>
+        <th><p>{{ vacuna.personal }}</p></th>
+        <th><p>{{ vacuna.personal_nombre }}</p></th>
+        <th><p>{{ vacuna.fecha_aplicacion }}</p></th>
+      </table>
+      </div>
+    }
+</div>
+
+}

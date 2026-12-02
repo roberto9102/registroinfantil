@@ -18,8 +18,8 @@
     Iniciar sesión
   </button>
 
-  @if (mensajeError) {
-    <p>{{ mensajeError }}</p>
+  @if (mensajeError()) {
+    <p>{{ mensajeError() }}</p>
   }
 
 </form>

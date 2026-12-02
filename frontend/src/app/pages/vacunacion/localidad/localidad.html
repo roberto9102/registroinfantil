@@ -1,0 +1,27 @@
+<h1>Localidades</h1>
+
+@if(error()){
+  <p class = "error">{{error()}}</p>
+}
+
+@if(!error()){
+  <button type="submit" (click)="mostrarLocalidades()">
+    mostrar localidades
+  </button>
+}
+
+<div class="grid" >
+      @for (localidad of localidades(); track localidad.id) {
+        <div class="card">
+        <table>
+            <tr>
+                <td>{{ localidad.id }}</td>
+                <td>{{ localidad.nombre }}</td>
+                <td>{{ localidad.municipio }}</td>
+                <td>{{ localidad.departamento }}</td>
+            </tr>
+      </table>
+      </div>
+    }
+</div>
+

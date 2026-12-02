@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 import { MenuComponent } from './pages/menu/menu.component';
-import { VacunasComponent } from './pages/vacunas/vacunas.component';
-import { LoginComponent } from './pages/login/login.component';
+import { VacunasComponent } from './pages/vacunacion/vacunas/vacunas.component';
+import { LoginComponent } from './pages/accounts/login/login.component';
+import { LocalidadComponent } from './pages/vacunacion/localidad/localidad';
 
 export const routes: Routes = [
     {path: 'menu',component: MenuComponent},
     {path: '',component: LoginComponent},
-    {path: 'vacunas',component: VacunasComponent}
+    {path: 'vacunas',component: VacunasComponent},
+    {path: 'localidades' ,component: LocalidadComponent}
 ];

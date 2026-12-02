@@ -773,7 +773,7 @@ class NinosTests(APITestCase):
         )
 
         response2 = self.client.get(
-            f'/api/ninos/{self.nino2}/',
+            f'/api/ninos/{self.nino2.id}/',
             format="json"
         )
 
