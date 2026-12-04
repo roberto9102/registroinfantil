@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, Service, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { LocalidadModel, LocalidadCreate } from '../../models/localidad';
 import { Observable } from 'rxjs';
 
@@ -21,7 +21,7 @@ export class LocalidadService {
     }
 
     Update(id : number, datos : Partial<LocalidadCreate>): Observable<LocalidadModel>  {
-            return this.http.post<LocalidadModel>(`${this.apiUrl}${id}/`, datos);
+            return this.http.patch<LocalidadModel>(`${this.apiUrl}${id}/`, datos);
     }
     
     Delete(id : number): Observable<void>  {

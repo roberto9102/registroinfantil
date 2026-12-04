@@ -1,9 +1,128 @@
 import { Component } from '@angular/core';
+import { MadreService } from '../../../services/vacunacion/madre';
+import { inject } from '@angular/core';
+import { signal } from '@angular/core';
+import { MadreModel, MadreCreate } from '../../../models/madre';
+import { LocalidadModel } from '../../../models/localidad';
+import { LocalidadService } from '../../../services/vacunacion/localidad';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-madre',
   styleUrl: './madre.css',
   templateUrl: './madre.html',
 })
-export class Madre {}
+
+export class MadreComponent {
+  private MadreService = inject(MadreService)
+  private LocalidadService = inject(LocalidadService)
+  madres = signal<MadreModel[]>([]);
+  localidades = signal<LocalidadModel[]>([]);
+  error = signal<string | null>(null);
+  vista = signal<'listar' | 'crear' | 'actualizar' | 'eliminar'>('listar');
+  idSeleccionado: number | null = null;
+  nombre = '';
+  cui = '';
+  telefono = '';
+  fecha_nacimiento = '';
+  localidad = 0;
+
+    cambiarVista(nuevaVista: 'listar' | 'crear' | 'actualizar' | 'eliminar') {
+    this.error.set(null); // Limpia errores anteriores al cambiar de pestaña
+    this.vista.set(nuevaVista);
+    if (nuevaVista === 'listar') {
+      this.mostrarMadres();
+    }
+    if (nuevaVista === 'eliminar') {
+      this.mostrarMadres();
+    }
+    if (nuevaVista === 'actualizar') {
+      this.mostrarMadres();
+    }
+    if (nuevaVista === 'crear') {
+      this.mostrarLocalidades()
+    }
+  }
+
+    mostrarLocalidades() {
+        this.LocalidadService.getAll().subscribe({
+        next: (data) =>{ this.localidades.set(data)},
+        error: (err) => {console.error('Error al cargar vacunas:', err)
+          this.error.set('Error al cargar localidades')}
+    });
+  }
+
+    mostrarMadres() {
+        this.MadreService.getAll().subscribe({
+        next: (data) =>{ this.madres.set(data)},
+        error: (err) => {console.error('Error al cargar vacunas:', err)
+          this.error.set('Error al cargar familiares')}
+    });
+  }
+
+  crearMadre() {
+    const payload: MadreCreate = {
+      nombre: this.nombre,      
+      cui: this.cui,
+      fecha_nacimiento: this.fecha_nacimiento,
+      telefono: this.telefono,
+      localidad: this.localidad,
+  };
+    this.MadreService.create(payload).subscribe({
+      next: () => {
+        this.limpiarFormulario();
+        this.cambiarVista('listar'); 
+      },
+      error: () => this.error.set('Error al crear al familiar')
+    });
+  }
+
+  actualizarMadre() {
+    if (!this.idSeleccionado) return;
+
+    const payload: Partial<MadreCreate> = {};
+
+  if (this.nombre?.trim()) {
+    payload.nombre = this.nombre.trim();
+  }
+  if (this.telefono?.trim()) {
+    payload.telefono = this.telefono.trim();
+  }
+  if (this.cui?.trim()) {
+    payload.cui = this.cui.trim();
+  }
+  if (this.fecha_nacimiento?.trim()) {
+    payload.fecha_nacimiento = this.fecha_nacimiento.trim();
+  }
+
+  if (Object.keys(payload).length === 0) return;
+    this.MadreService.update(this.idSeleccionado, payload).subscribe({
+      next: () => {
+        this.limpiarFormulario();
+        this.cambiarVista('listar');
+      },
+      error: () => this.error.set('Error al actualizar al familiar')
+    });
+  }
+
+  eliminarMadre() {
+    if (!this.idSeleccionado) return;
+    this.MadreService.delete(this.idSeleccionado).subscribe({
+      next: () => {
+        this.idSeleccionado = null;
+        this.cambiarVista('listar');
+      },
+      error: () => this.error.set('Error al eliminar al familiar')
+    });
+  }
+
+  private limpiarFormulario() {
+    this.idSeleccionado = null;
+    this.nombre = '';
+    this.cui = '';
+    this.telefono = '';
+    this.fecha_nacimiento = '';
+    this.localidad = 0;
+  }
+}

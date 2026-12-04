@@ -1,27 +1,76 @@
 <h1>Localidades</h1>
 
-@if(error()){
-  <p class = "error">{{error()}}</p>
+@if (error()) {
+  <p class="error">{{ error() }}</p>
 }
 
-@if(!error()){
-  <button type="submit" (click)="mostrarLocalidades()">
-    mostrar localidades
-  </button>
-}
-
-<div class="grid" >
-      @for (localidad of localidades(); track localidad.id) {
-        <div class="card">
-        <table>
-            <tr>
-                <td>{{ localidad.id }}</td>
-                <td>{{ localidad.nombre }}</td>
-                <td>{{ localidad.municipio }}</td>
-                <td>{{ localidad.departamento }}</td>
-            </tr>
-      </table>
-      </div>
-    }
+<div class="acciones">
+  <button type="button" (click)="cambiarVista('listar')">Mostrar localidades</button>
+  <button type="button" (click)="cambiarVista('crear')">Crear localidad</button>
+  <button type="button" (click)="cambiarVista('actualizar')">Actualizar localidad</button>
+  <button type="button" (click)="cambiarVista('eliminar')">Eliminar localidad</button>
 </div>
 
+<hr>
+
+@if (vista() === 'listar') {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Municipio</th>
+        <th>Departamento</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (localidad of localidades(); track localidad.id) {
+        <tr>
+          <td>{{ localidad.id }}</td>
+          <td>{{ localidad.nombre }}</td>
+          <td>{{ localidad.municipio }}</td>
+          <td>{{ localidad.departamento }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+@if (vista() === 'crear') {
+  <h2>Nueva Localidad</h2>
+  <form (ngSubmit)="crearLocalidad()">
+    <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre" required>
+    <input type="text" [(ngModel)]="municipio" name="municipio" placeholder="Municipio" required>
+    <input type="text" [(ngModel)]="departamento" name="departamento" placeholder="Departamento" required>
+    <button type="submit">Guardar</button>
+  </form>
+}
+
+@if (vista() === 'actualizar') {
+  <h2>Actualizar Localidad</h2>
+  <form (ngSubmit)="actualizarLocalidad()">
+    <input type="number" [(ngModel)]="idSeleccionado" name="id" placeholder="ID de la localidad" required>
+    <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nuevo nombre">
+    <input type="text" [(ngModel)]="municipio" name="municipio" placeholder="Nuevo municipio">
+    <input type="text" [(ngModel)]="departamento" name="departamento" placeholder="Nuevo departamento">
+    <button type="submit">Actualizar</button>
+  </form>
+}
+
+@if (vista() === 'eliminar') {
+  <h2>Eliminar Localidad</h2>
+  <form (ngSubmit)="eliminarLocalidad()">
+        <select [(ngModel)]="idSeleccionado" name="idEliminar" required>
+          <option [ngValue]="null" disabled>
+            Seleccione una localidad
+          </option>
+
+          @for (localidad of localidades(); track localidad.id) {
+            <option [ngValue]="localidad.id">
+              {{ localidad.id }} - {{ localidad.nombre }}
+            </option>
+          }
+      </select>
+    <button type="submit">Eliminar</button>
+  </form>
+}

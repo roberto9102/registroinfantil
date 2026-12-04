@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { inject } from '@angular/core';
 import { LocalidadService } from '../../../services/vacunacion/localidad';
-import { LocalidadModel } from '../../../models/localidad';
+import { LocalidadCreate, LocalidadModel } from '../../../models/localidad';
 import { signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -16,6 +16,21 @@ export class LocalidadComponent {
   localidades = signal<LocalidadModel[]>([]);
   error = signal<string | null>(null);
   vista = signal<'listar' | 'crear' | 'actualizar' | 'eliminar'>('listar');
+  idSeleccionado: number | null = null;
+  nombre = '';
+  municipio = '';
+  departamento = '';
+
+  cambiarVista(nuevaVista: 'listar' | 'crear' | 'actualizar' | 'eliminar') {
+    this.error.set(null); // Limpia errores anteriores al cambiar de pestaña
+    this.vista.set(nuevaVista);
+    if (nuevaVista === 'listar') {
+      this.mostrarLocalidades();
+    }
+    if (nuevaVista === 'eliminar') {
+      this.mostrarLocalidades();
+    }
+  }
 
     mostrarLocalidades() {
         this.LocalidadService.getAll().subscribe({
@@ -23,5 +38,62 @@ export class LocalidadComponent {
         error: (err) => {console.error('Error al cargar vacunas:', err)
           this.error.set('Error al cargar localidades')}
     });
+  }
+  
+  crearLocalidad() {
+    this.LocalidadService.Create({
+      nombre: this.nombre,
+      municipio: this.municipio,
+      departamento: this.departamento
+    }).subscribe({
+      next: () => {
+        this.limpiarFormulario();
+        this.cambiarVista('listar'); 
+      },
+      error: () => this.error.set('Error al crear la localidad')
+    });
+  }
+
+  actualizarLocalidad() {
+    if (!this.idSeleccionado) return;
+
+    const payload: Partial<LocalidadCreate> = {};
+
+  if (this.nombre?.trim()) {
+    payload.nombre = this.nombre.trim();
+  }
+  if (this.municipio?.trim()) {
+    payload.municipio = this.municipio.trim();
+  }
+  if (this.departamento?.trim()) {
+    payload.departamento = this.departamento.trim();
+  }
+
+  if (Object.keys(payload).length === 0) return;
+    this.LocalidadService.Update(this.idSeleccionado, payload).subscribe({
+      next: () => {
+        this.limpiarFormulario();
+        this.cambiarVista('listar');
+      },
+      error: () => this.error.set('Error al actualizar la localidad')
+    });
+  }
+
+  eliminarLocalidad() {
+    if (!this.idSeleccionado) return;
+    this.LocalidadService.Delete(this.idSeleccionado).subscribe({
+      next: () => {
+        this.idSeleccionado = null;
+        this.cambiarVista('listar');
+      },
+      error: () => this.error.set('Error al eliminar la localidad')
+    });
+  }
+
+  private limpiarFormulario() {
+    this.idSeleccionado = null;
+    this.nombre = '';
+    this.municipio = '';
+    this.departamento = '';
   }
 }
