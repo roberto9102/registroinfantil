@@ -5,7 +5,8 @@ from django.contrib.auth.password_validation import validate_password
 class UsuarioSerializer(serializers.ModelSerializer):
 
     password = serializers.CharField(write_only=True,required=True)
-
+    personal_nombre = serializers.CharField(source='personal.nombre',read_only=True)
+    madre_nombre = serializers.CharField(source='madre.nombre',read_only=True)
     class Meta:
         model = Usuario
         fields = [
@@ -17,7 +18,9 @@ class UsuarioSerializer(serializers.ModelSerializer):
             #'email',
             'rol',
             'personal',
+            'personal_nombre',
             'madre',
+            'madre_nombre',
             'is_active',
             'date_joined',
         ]

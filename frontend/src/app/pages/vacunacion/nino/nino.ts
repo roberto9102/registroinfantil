@@ -1,9 +1,150 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { NinoModel, NinoCreate } from '../../../models/nino';
+import { inject } from '@angular/core';
+import { NinoService } from '../../../services/vacunacion/nino';
+import { MadreModel } from '../../../models/madre';
+import { MadreService } from '../../../services/vacunacion/madre';
+import { Observable } from 'rxjs';
+import { LocalidadService } from '../../../services/vacunacion/localidad';
+import { LocalidadModel } from '../../../models/localidad';
+/* 
+cambiar para que cuando un personal cree un nino no le aparezca lodalidad y le ponga por defecto la que esta
+*/
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-nino',
   styleUrl: './nino.css',
   templateUrl: './nino.html',
 })
-export class Nino {}
+export class NinoComponent {
+  private ninoService = inject(NinoService)
+  private madreService = inject(MadreService)
+  private localidadService = inject(LocalidadService)
+  ninos = signal<NinoModel[]> ([])
+  madres = signal<MadreModel[]> ([])
+  localidades = signal<LocalidadModel[]> ([])
+  error = signal<string | null>(null);
+  vista = signal<'listar' | 'crear' | 'actualizar' | 'eliminar'>('listar');
+  idSeleccionado: number | null = null;
+  nombre = "";
+  apellido = "";
+  cui = "";
+  fecha_nacimiento = "";
+  sexo = "";
+  localidad = 0;
+  madre = 0;
+  esquema_completo = false
+
+    cambiarVista(nuevaVista: 'listar' | 'crear' | 'actualizar' | 'eliminar') {
+    this.error.set(null); // Limpia errores anteriores al cambiar de pestaña
+    this.vista.set(nuevaVista);
+    if (nuevaVista === 'listar') {
+      this.mostrarNinos();
+    }
+    if (nuevaVista === 'eliminar') {
+      this.mostrarNinos();
+    }
+    if (nuevaVista === 'actualizar') {
+      this.mostrarNinos();
+    }
+    if (nuevaVista === 'crear') {
+      this.mostrarMadres()
+      this.mostrarLocalidades()
+    }
+  }
+
+  mostrarNinos (){
+    this.ninoService.getAll().subscribe({
+      next :(data) => {this.ninos.set(data)},
+      error: (err) => {console.log('error'), err}
+    })
+  };
+
+    mostrarMadres (){
+    this.madreService.getAll().subscribe({
+      next :(data) => {this.madres.set(data)},
+      error: (err) => {console.log('error'), err}
+    })
+  };
+
+    mostrarLocalidades() {
+        this.localidadService.getAll().subscribe({
+        next: (data) =>{ this.localidades.set(data)},
+        error: (err) => {console.error('Error al cargar vacunas:', err)}
+    });
+  }
+
+  crearNino (){
+        const payload: NinoCreate = {
+            nombre : this.nombre,
+            apellido : this.apellido,
+            cui : this.cui,
+            fecha_nacimiento : this.fecha_nacimiento,
+            sexo : this.sexo,
+            localidad : this.localidad,
+            madre : this.madre
+        };
+
+    this.ninoService.create(payload).subscribe({     
+      next: () => {this.limpiarFormulario();
+      this.cambiarVista('listar'); 
+      },
+      error: () => {this.error.set('Error al crear al nino')
+    }}
+    )
+  };
+
+  actualizarNino(){
+    if (!this.idSeleccionado) return;
+    const payload: Partial<NinoCreate> = {};
+      if (this.nombre?.trim()) {
+        payload.nombre = this.nombre.trim()
+      }
+      if (this.cui?.trim()) {
+        payload.cui = this.cui.trim();
+      }
+      if (this.fecha_nacimiento?.trim()) {
+        payload.fecha_nacimiento = this.fecha_nacimiento.trim();
+      }
+      if (this.apellido?.trim()) {
+        payload.apellido = this.apellido.trim();
+      }
+      if (this.sexo?.trim()) {
+        payload.sexo = this.sexo.trim();
+      }
+
+    if (Object.keys(payload).length === 0) return;
+    this.ninoService.update(this.idSeleccionado, payload).subscribe({     
+      next: () => {this.limpiarFormulario();
+      this.cambiarVista('listar'); 
+      },
+      error: () => {this.error.set('Error al actualizar al nino')
+    }}
+    )
+  };
+
+  eliminarNino() {
+    if (!this.idSeleccionado) return;
+    this.ninoService.delete(this.idSeleccionado).subscribe({
+      next: () => {
+        this.idSeleccionado = null;
+        this.cambiarVista('listar');
+      },
+      error: () => this.error.set('Error al eliminar al nino')
+    });
+  }
+
+  private limpiarFormulario() {
+    this.idSeleccionado = null;
+    this.nombre = '';
+    this.cui = '';
+    this.apellido = '';
+    this.fecha_nacimiento = '';
+    this.localidad = 0;
+    this.sexo = '';
+    this.madre = 0;
+  }
+}
+

@@ -1,1 +1,125 @@
-<p>nino works!</p>
+<h1>Ninos</h1>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<div class="acciones">
+  <button type="button" (click)="cambiarVista('listar')">Mostrar ninos</button>
+  <button type="button" (click)="cambiarVista('crear')">Crear nino</button>
+  <button type="button" (click)="cambiarVista('actualizar')">Actualizar nino</button>
+  <button type="button" (click)="cambiarVista('eliminar')">Eliminar nino</button>
+</div>
+
+<hr>
+
+@if (vista() === 'listar') {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>apellido</th>
+        <th>cui</th>
+        <th>sexo</th>
+        <th>fecha de nacimiento</th>
+        <th>localidad_nombre</th>
+        <th>madre_nombre</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (nino of ninos(); track nino.id) {
+        <tr>
+          <td>{{ nino.id }}</td>
+          <td>{{ nino.nombre }}</td>
+          <td>{{ nino.apellido }}</td>
+          <td>{{ nino.cui }}</td>
+          <td>{{ nino.sexo }}</td>
+          <td>{{ nino.fecha_nacimiento }}</td>
+          <td>{{ nino.localidad_nombre }}</td>
+          <td>{{ nino.madre_nombre }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+@if (vista() === 'crear') {
+  <h2>Nuevo Nino</h2>
+  <form (ngSubmit)="crearNino()">
+    <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre" required>
+    <input type="text" [(ngModel)]="apellido" name="apellido" placeholder="apellido" required>
+    <input type="text" [(ngModel)]="cui" name="cui" placeholder="CUI">
+    <select [(ngModel)]="sexo" name="sexo", required>
+    <option value="">Seleccione un sexo</option>
+    <option value="masculino">Masculino</option>
+    <option value="femenino">Femenino</option>
+    </select>
+    <input type="date" [(ngModel)]="fecha_nacimiento" name="fechaNacimiento" placeholder="fecha de nacimiento" required/>
+    <select [(ngModel)]="localidad" name="localidad" required>
+          <option [ngValue]="null" disabled>
+            Seleccione una localidad
+          </option>
+          @for (localidad of localidades(); track localidad.id) {
+            <option [ngValue]="localidad.id">
+              {{ localidad.id }} - {{ localidad.nombre }}
+            </option>
+          }
+      </select>
+        <select [(ngModel)]="madre" name="madre" required>
+          <option [ngValue]="null" disabled>
+            Seleccione una localidad
+          </option>
+          @for (madre of madres(); track madre.id) {
+            <option [ngValue]="madre.id">
+              {{ madre.id }} - {{ madre.nombre }}
+            </option>
+          }
+      </select>
+    <button type="submit">Guardar</button>
+  </form>
+}
+
+@if (vista() === 'actualizar') {
+  <h2>Actualizar Nino</h2>
+  <form (ngSubmit)="actualizarNino()">
+      <select [(ngModel)]="idSeleccionado" name="id" required>
+          <option [ngValue]="null" disabled>
+            Seleccione un nino
+          </option>
+          @for (nino of ninos(); track nino.id) {
+            <option [ngValue]="nino.id">
+              {{ nino.id }} - {{ nino.nombre }}
+            </option>
+          }
+      </select>
+    <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nuevo nombre">
+    <input type="text" [(ngModel)]="apellido" name="apellido" placeholder="Nuevo apellido">
+    <input type="text" [(ngModel)]="cui" name="cui" placeholder="Nuevo CUI">
+    <select [(ngModel)]="sexo" name="sexo">
+    <option value="">Seleccione un sexo</option>
+    <option value="masculino">Masculino</option>
+    <option value="femenino">Femenino</option>
+    </select>
+    <input type="date" [(ngModel)]="fecha_nacimiento" name="fechaNacimiento" placeholder="fecha de nacimiento"/>
+    <button type="submit">Actualizar</button>
+  </form>
+}
+
+@if (vista() === 'eliminar') {
+  <h2>Eliminar Nino</h2>
+  <form (ngSubmit)="eliminarNino()">
+        <select [(ngModel)]="idSeleccionado" name="idEliminar" required>
+          <option [ngValue]="null" disabled>
+            Seleccione un nino
+          </option>
+
+          @for (nino of ninos(); track nino.id) {
+            <option [ngValue]="nino.id">
+              {{ nino.id }} - {{ nino.nombre }}
+            </option>
+          }
+      </select>
+    <button type="submit">Eliminar</button>
+  </form>
+}

@@ -17,6 +17,7 @@ export interface NinoCreate {
     nombre : string;
     apellido : string;
     sexo : string;
+    fecha_nacimiento : string;
     localidad : number;
     madre : number;
 }

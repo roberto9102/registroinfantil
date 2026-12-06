@@ -30,6 +30,9 @@ export class LocalidadComponent {
     if (nuevaVista === 'eliminar') {
       this.mostrarLocalidades();
     }
+    if (nuevaVista === 'actualizar') {
+      this.mostrarLocalidades();
+    }
   }
 
     mostrarLocalidades() {
@@ -41,11 +44,13 @@ export class LocalidadComponent {
   }
   
   crearLocalidad() {
-    this.LocalidadService.Create({
-      nombre: this.nombre,
-      municipio: this.municipio,
-      departamento: this.departamento
-    }).subscribe({
+
+    const payload: LocalidadCreate = {
+        nombre: this.nombre,
+        municipio: this.municipio,
+        departamento: this.departamento
+    }
+    this.LocalidadService.create(payload).subscribe({
       next: () => {
         this.limpiarFormulario();
         this.cambiarVista('listar'); 
@@ -70,7 +75,7 @@ export class LocalidadComponent {
   }
 
   if (Object.keys(payload).length === 0) return;
-    this.LocalidadService.Update(this.idSeleccionado, payload).subscribe({
+    this.LocalidadService.update(this.idSeleccionado, payload).subscribe({
       next: () => {
         this.limpiarFormulario();
         this.cambiarVista('listar');
@@ -81,7 +86,7 @@ export class LocalidadComponent {
 
   eliminarLocalidad() {
     if (!this.idSeleccionado) return;
-    this.LocalidadService.Delete(this.idSeleccionado).subscribe({
+    this.LocalidadService.delete(this.idSeleccionado).subscribe({
       next: () => {
         this.idSeleccionado = null;
         this.cambiarVista('listar');

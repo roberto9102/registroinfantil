@@ -1,1 +1,82 @@
-<p>tipovacuna works!</p>
+<h1>tipos de vacunas</h1>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<div class="acciones">
+  <button type="button" (click)="cambiarVista('listar')">Mostrar tipos de vacuna</button>
+  <button type="button" (click)="cambiarVista('crear')">Crear tipo de vacuna</button>
+  <button type="button" (click)="cambiarVista('actualizar')">Actualizar tipo de vacuna</button>
+  <button type="button" (click)="cambiarVista('eliminar')">Eliminar tipo de vacuna</button>
+</div>
+
+<hr>
+
+@if (vista() === 'listar') {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>edad recomendada en meses</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (tipovacuna of tipovacunas(); track tipovacuna.id) {
+        <tr>
+          <td>{{ tipovacuna.id }}</td>
+          <td>{{ tipovacuna.nombre }}</td>
+          <td>{{ tipovacuna.edad_recomendada_meses }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+@if (vista() === 'crear') {
+  <h2>Nueva Localidad</h2>
+  <form (ngSubmit)="crearTipoVacuna()">
+    <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre" required>
+    <input type="text" [(ngModel)]="edad_recomendada_meses" name="edad_recomendada_meses" placeholder="edad recomendada en meses" required>
+    <button type="submit">Guardar</button>
+  </form>
+}
+
+@if (vista() === 'actualizar') {
+  <h2>Actualizar Localidad</h2>
+  <form (ngSubmit)="actualizarTipoVacuna()">
+        <select [(ngModel)]="idSeleccionado" name="id" required>
+          <option [ngValue]="null" disabled>
+            Seleccione una localidad
+          </option>
+
+          @for (tipovacuna of tipovacunas(); track tipovacuna.id) {
+            <option [ngValue]="tipovacuna.id">
+              {{ tipovacuna.id }} - {{ tipovacuna.nombre }}
+            </option>
+          }
+        </select>
+    <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nuevo nombre">
+    <input type="text" [(ngModel)]="edad_recomendada_meses" name="edad_recomendada_meses" placeholder="edad recomendada en meses">
+    <button type="submit">Actualizar</button>
+  </form>
+}
+
+@if (vista() === 'eliminar') {
+  <h2>Eliminar Localidad</h2>
+  <form (ngSubmit)="eliminarTipoVacuna()">
+        <select [(ngModel)]="idSeleccionado" name="idEliminar" required>
+          <option [ngValue]="null" disabled>
+            Seleccione un tipo de vacuna
+          </option>
+
+          @for (tipovacuna of tipovacunas(); track tipovacuna.id) {
+            <option [ngValue]="tipovacuna.id">
+              {{ tipovacuna.id }} - {{ tipovacuna.nombre }}
+            </option>
+          }
+      </select>
+    <button type="submit">Eliminar</button>
+  </form>
+}

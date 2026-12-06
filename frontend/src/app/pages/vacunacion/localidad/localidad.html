@@ -49,7 +49,17 @@
 @if (vista() === 'actualizar') {
   <h2>Actualizar Localidad</h2>
   <form (ngSubmit)="actualizarLocalidad()">
-    <input type="number" [(ngModel)]="idSeleccionado" name="id" placeholder="ID de la localidad" required>
+        <select [(ngModel)]="idSeleccionado" name="id" required>
+          <option [ngValue]="null" disabled>
+            Seleccione una localidad
+          </option>
+
+          @for (localidad of localidades(); track localidad.id) {
+            <option [ngValue]="localidad.id">
+              {{ localidad.id }} - {{ localidad.nombre }}
+            </option>
+          }
+        </select>
     <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nuevo nombre">
     <input type="text" [(ngModel)]="municipio" name="municipio" placeholder="Nuevo municipio">
     <input type="text" [(ngModel)]="departamento" name="departamento" placeholder="Nuevo departamento">

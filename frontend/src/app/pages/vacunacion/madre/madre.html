@@ -31,7 +31,7 @@
           <td>{{ madre.nombre }}</td>
           <td>{{ madre.cui }}</td>
           <td>{{ madre.fecha_nacimiento }}</td>
-          <td>{{ madre.localidad }}</td>
+          <td>{{ madre.localidad_nombre }}</td>
         </tr>
       }
     </tbody>
@@ -75,7 +75,7 @@
     <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nuevo nombre">
     <input type="text" [(ngModel)]="cui" name="cui" placeholder="Nuevo CUI">
     <input type="text" [(ngModel)]="telefono" name="telefono" placeholder="Nuevo telefono">
-    <input type="date" [(ngModel)]="fecha_nacimiento" name="fechaNacimiento" placeholder="fecha de nacimiento" required/>
+    <input type="date" [(ngModel)]="fecha_nacimiento" name="fechaNacimiento" placeholder="fecha de nacimiento"/>
     <button type="submit">Actualizar</button>
   </form>
 }
