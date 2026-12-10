@@ -4,6 +4,9 @@ import { inject } from '@angular/core';
 import { TipovacunaService } from '../../../services/vacunacion/tipovacuna';
 import { TipovacunaCreate, TipovacunaModel } from '../../../models/tipovacuna';
 import { signal } from '@angular/core';
+import { computed } from '@angular/core';
+import { Rol } from '../../../models/usuario';
+import { AuthService } from '../../../services/accounts/auth';
 
 @Component({
   imports: [FormsModule],
@@ -13,12 +16,23 @@ import { signal } from '@angular/core';
 })
 export class TipovacunaComponent {
   private tipovacunaservice = inject(TipovacunaService)
+  private auth = inject(AuthService)
   tipovacunas = signal<TipovacunaModel[]>([]);
   error = signal<string | null>(null);
   vista = signal<'listar' | 'crear' | 'actualizar' | 'eliminar'>('listar');
   idSeleccionado: number | null = null;
   nombre = '';
-  edad_recomendada_meses = '';
+  edad_recomendada_meses = 0;
+
+  esSupervisor = computed(
+    () => this.auth.perfil()?.rol === Rol.SUPERVISOR
+  );
+  esPersonal = computed(
+    () => this.auth.perfil()?.rol === Rol.PERSONAL_SALUD
+  );
+  esFamiliar = computed(
+    () => this.auth.perfil()?.rol === Rol.FAMILIAR
+  );
 
   cambiarVista(nuevaVista: 'listar' | 'crear' | 'actualizar' | 'eliminar') {
     this.error.set(null); // Limpia errores anteriores al cambiar de pestaña
@@ -65,11 +79,8 @@ export class TipovacunaComponent {
   if (this.nombre?.trim()) {
     payload.nombre = this.nombre.trim();
   }
-  if (this.edad_recomendada_meses?.trim()) {
-    payload.edad_recomendada_meses = this.edad_recomendada_meses.trim();
-  }
-  if (this.nombre?.trim()) {
-    payload.nombre = this.nombre.trim();
+  if (this.edad_recomendada_meses > 0 ) {
+    payload.edad_recomendada_meses = this.edad_recomendada_meses;
   }
 
   if (Object.keys(payload).length === 0) return;
@@ -96,7 +107,7 @@ export class TipovacunaComponent {
   private limpiarFormulario() {
     this.idSeleccionado = null;
     this.nombre = '';
-    this.edad_recomendada_meses = '';
+    this.edad_recomendada_meses = 0;
   }
 
 }

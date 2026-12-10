@@ -7,6 +7,7 @@ import { MadreComponent } from './pages/vacunacion/madre/madre';
 import { NinoComponent } from './pages/vacunacion/nino/nino';
 import { TipovacunaComponent } from './pages/vacunacion/tipovacuna/tipovacuna';
 import { PersonasaludComponent } from './pages/vacunacion/personasalud/personasalud';
+import { UsuarioComponent } from './pages/accounts/usuario/usuario';
 
 export const routes: Routes = [
     {path: 'menu',component: MenuComponent},
@@ -16,5 +17,6 @@ export const routes: Routes = [
     {path: 'madres' ,component: MadreComponent},
     {path: 'ninos' ,component: NinoComponent},
     {path: 'tipovacunas' ,component: TipovacunaComponent},
-    {path: 'personalsalud' ,component: PersonasaludComponent}
+    {path: 'personalsalud' ,component: PersonasaludComponent},
+    {path: 'usuarios' ,component: UsuarioComponent}
 ];

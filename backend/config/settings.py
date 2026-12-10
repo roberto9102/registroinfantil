@@ -67,6 +67,7 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
     ),
+    'EXCEPTION_HANDLER': 'exceptions.custom_exception_handler',
 }
 
 ROOT_URLCONF = 'config.urls'

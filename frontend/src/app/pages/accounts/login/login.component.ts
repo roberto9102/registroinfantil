@@ -25,7 +25,11 @@ export class LoginComponent {
   ).subscribe({
     next: (tokens) => {
       this.Auth.guardarTokens(tokens)
-      this.Router.navigate(['/vacunas'])
+      this.Auth.obtenerPerfil().subscribe({
+          next: () => {
+              this.Router.navigate(['/menu']);
+          }
+      });
     },
     error: (error) => {
       this.mensajeError.set('Credenciales incorrectas');

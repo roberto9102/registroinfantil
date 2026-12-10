@@ -2,6 +2,19 @@ from rest_framework import serializers
 from .models import Usuario
 from django.contrib.auth.password_validation import validate_password
 
+class MeSerializer(serializers.ModelSerializer):
+    personal_localidad_id = serializers.CharField(source='personal.localidad.id',read_only=True)
+    class Meta:
+        model = Usuario
+        fields = [
+            'id',
+            'username',
+            'rol',
+            'personal_id',
+            'madre_id',
+            'personal_localidad_id'
+        ]
+
 class UsuarioSerializer(serializers.ModelSerializer):
 
     password = serializers.CharField(write_only=True,required=True)
@@ -12,17 +25,17 @@ class UsuarioSerializer(serializers.ModelSerializer):
         fields = [
             'id',
             'username',
-            'password',
+            'password', #
             #'first_name',
             #'last_name',
             #'email',
             'rol',
             'personal',
-            'personal_nombre',
+            'personal_nombre', #
             'madre',
-            'madre_nombre',
+            'madre_nombre', #
             'is_active',
-            'date_joined',
+            'date_joined', #
         ]
         read_only_fields = ['id', 'date_joined',  ]
 

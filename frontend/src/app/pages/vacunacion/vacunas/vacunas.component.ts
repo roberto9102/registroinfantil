@@ -8,6 +8,9 @@ import { NinoService } from '../../../services/vacunacion/nino';
 import { TipovacunaService } from '../../../services/vacunacion/tipovacuna';
 import { NinoModel } from '../../../models/nino';
 import { TipovacunaModel } from '../../../models/tipovacuna';
+import { computed } from '@angular/core';
+import { Rol } from '../../../models/usuario';
+import { AuthService } from '../../../services/accounts/auth';
 
 @Component({
   imports : [FormsModule],
@@ -19,6 +22,7 @@ export class VacunasComponent {
   private vacunaService = inject(VacunaService);
   private NinoService = inject(NinoService);
   private TipoVacunaService = inject(TipovacunaService);
+  private auth = inject(AuthService)
   vacunas = signal<VacunaModel[]>([]);
   tipovacunas = signal<TipovacunaModel[]>([]);
   ninos = signal<NinoModel[]>([]);
@@ -28,6 +32,16 @@ export class VacunasComponent {
   nino = 0;
   tipo_vacuna = 0;
 
+    esSupervisor = computed(
+    () => this.auth.perfil()?.rol === Rol.SUPERVISOR
+  );
+  esPersonal = computed(
+    () => this.auth.perfil()?.rol === Rol.PERSONAL_SALUD
+  );
+  esFamiliar = computed(
+    () => this.auth.perfil()?.rol === Rol.FAMILIAR
+  );
+  
     cambiarVista(nuevaVista: 'listar' | 'crear' | 'actualizar' | 'eliminar') {
     this.error.set(null); // Limpia errores anteriores al cambiar de pestaña
     this.vista.set(nuevaVista);

@@ -6,9 +6,9 @@
 
 <div class="acciones">
   <button type="button" (click)="cambiarVista('listar')">Mostrar ninos</button>
-  <button type="button" (click)="cambiarVista('crear')">Crear nino</button>
-  <button type="button" (click)="cambiarVista('actualizar')">Actualizar nino</button>
-  <button type="button" (click)="cambiarVista('eliminar')">Eliminar nino</button>
+  @if (esPersonal() ||esSupervisor()){<button type="button" (click)="cambiarVista('crear')">Crear nino</button>}
+  @if (esPersonal() ||esSupervisor()){  <button type="button" (click)="cambiarVista('actualizar')">Actualizar nino</button>}
+  @if (esPersonal() ||esSupervisor()){  <button type="button" (click)="cambiarVista('eliminar')">Eliminar nino</button>}
 </div>
 
 <hr>
@@ -23,8 +23,10 @@
         <th>cui</th>
         <th>sexo</th>
         <th>fecha de nacimiento</th>
-        <th>localidad_nombre</th>
-        <th>madre_nombre</th>
+        <th>localidad</th>
+        <th>madre</th>
+        <th>Esquema al dia</th>
+        <th>Vacunas pendientes</th>
       </tr>
     </thead>
     <tbody>
@@ -38,6 +40,18 @@
           <td>{{ nino.fecha_nacimiento }}</td>
           <td>{{ nino.localidad_nombre }}</td>
           <td>{{ nino.madre_nombre }}</td>
+          <td>{{ nino.esquema_al_dia.esquema_completo ? 'Sí' : 'No' }}</td>
+          <td>
+            @if (nino.esquema_al_dia.vacunas_pendientes.length > 0) {
+              <ul>
+                @for (vacuna of nino.esquema_al_dia.vacunas_pendientes; track vacuna.id) {
+                  <li>{{ vacuna.nombre }} ({{ vacuna.edad_recomendada_meses }} meses)</li>
+                }
+              </ul>
+            } @else {
+              <span>Ninguna</span>
+            }
+          </td>
         </tr>
       }
     </tbody>
@@ -50,7 +64,7 @@
     <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre" required>
     <input type="text" [(ngModel)]="apellido" name="apellido" placeholder="apellido" required>
     <input type="text" [(ngModel)]="cui" name="cui" placeholder="CUI">
-    <select [(ngModel)]="sexo" name="sexo", required>
+    <select [(ngModel)]="sexo" name="sexo" required>
     <option value="">Seleccione un sexo</option>
     <option value="masculino">Masculino</option>
     <option value="femenino">Femenino</option>
@@ -68,7 +82,7 @@
       </select>
         <select [(ngModel)]="madre" name="madre" required>
           <option [ngValue]="null" disabled>
-            Seleccione una localidad
+            Seleccione una madre
           </option>
           @for (madre of madres(); track madre.id) {
             <option [ngValue]="madre.id">
@@ -113,7 +127,6 @@
           <option [ngValue]="null" disabled>
             Seleccione un nino
           </option>
-
           @for (nino of ninos(); track nino.id) {
             <option [ngValue]="nino.id">
               {{ nino.id }} - {{ nino.nombre }}

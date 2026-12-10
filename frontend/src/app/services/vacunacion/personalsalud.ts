@@ -14,16 +14,16 @@ private apiUrl = 'http://127.0.0.1:8000/api/personalsalud/';
         return this.http.get<PersonalsaludModel[]>(this.apiUrl)
     }
 
-    get(id : number): Observable<PersonalsaludModel[]>{
-        return this.http.get<PersonalsaludModel[]>(`${this.apiUrl}${id}/`)
+    get(id : number): Observable<PersonalsaludModel>{
+        return this.http.get<PersonalsaludModel>(`${this.apiUrl}${id}/`)
     }
 
-    create(datos : PersonalsaludCreate): Observable<PersonalsaludCreate[]>{
-        return this.http.post<PersonalsaludCreate[]>(this.apiUrl, datos)
+    create(datos : PersonalsaludCreate): Observable<PersonalsaludCreate>{
+        return this.http.post<PersonalsaludCreate>(this.apiUrl, datos)
     }
 
-    update(id: number,datos : Partial<PersonalsaludCreate>): Observable<PersonalsaludCreate[]>{
-        return this.http.patch<PersonalsaludCreate[]>(`${this.apiUrl}${id}/`, datos)
+    update(id: number,datos : Partial<PersonalsaludCreate>): Observable<PersonalsaludCreate>{
+        return this.http.patch<PersonalsaludCreate>(`${this.apiUrl}${id}/`, datos)
     }
 
     delete(id : number): Observable<void>{

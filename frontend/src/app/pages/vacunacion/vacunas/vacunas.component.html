@@ -6,9 +6,9 @@
 
 <div class="acciones">
   <button type="button" (click)="cambiarVista('listar')">Mostrar vacunas</button>
-  <button type="button" (click)="cambiarVista('crear')">Crear vacuna</button>
-  <button type="button" (click)="cambiarVista('actualizar')">Actualizar vacuna</button>
-  <button type="button" (click)="cambiarVista('eliminar')">Eliminar vacuna</button>
+  @if (esPersonal()){<button type="button" (click)="cambiarVista('crear')">Crear vacuna</button>}
+  @if (esPersonal()){  <button type="button" (click)="cambiarVista('actualizar')">Actualizar vacuna</button>}
+  @if (esSupervisor()){<button type="button" (click)="cambiarVista('eliminar')">Eliminar vacuna</button>}
 </div>
 
 <hr>

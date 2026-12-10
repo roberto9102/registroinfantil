@@ -6,6 +6,10 @@ import { MadreModel, MadreCreate } from '../../../models/madre';
 import { LocalidadModel } from '../../../models/localidad';
 import { LocalidadService } from '../../../services/vacunacion/localidad';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../../services/accounts/auth';
+import { Rol } from '../../../models/usuario';
+import { computed } from '@angular/core';
+
 
 @Component({
   imports: [FormsModule],
@@ -27,7 +31,18 @@ export class MadreComponent {
   telefono = '';
   fecha_nacimiento = '';
   localidad = 0;
+  private auth = inject(AuthService)
+  rol = this.auth.perfil
 
+  esSupervisor = computed(
+    () => this.auth.perfil()?.rol === Rol.SUPERVISOR
+  );
+  esPersonal = computed(
+    () => this.auth.perfil()?.rol === Rol.PERSONAL_SALUD
+  );
+  esFamiliar = computed(
+    () => this.auth.perfil()?.rol === Rol.FAMILIAR
+  );
     cambiarVista(nuevaVista: 'listar' | 'crear' | 'actualizar' | 'eliminar') {
     this.error.set(null); // Limpia errores anteriores al cambiar de pestaña
     this.vista.set(nuevaVista);

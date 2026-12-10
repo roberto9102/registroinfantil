@@ -66,7 +66,8 @@ class NinoViewSet(viewsets.ModelViewSet):
         elif user.rol == Usuario.Rol.FAMILIAR : 
             return queryset.filter(madre=user.madre)     
         else:
-            return queryset.none()
+            #return queryset.none()
+            return ninos_visibles(user=user)
     serializer_class = NinoSerializer
     permission_classes = [(EsFamiliar | EsSupervisor | EsPersonalSalud), PermisosNino] # | es importante para que lo tome como cualquiera
 

@@ -6,9 +6,9 @@
 
 <div class="acciones">
   <button type="button" (click)="cambiarVista('listar')">Mostrar madres</button>
-  <button type="button" (click)="cambiarVista('crear')">Crear madre</button>
-  <button type="button" (click)="cambiarVista('actualizar')">Actualizar madre</button>
-  <button type="button" (click)="cambiarVista('eliminar')">Eliminar madre</button>
+  @if (esPersonal() || esSupervisor()){<button type="button" (click)="cambiarVista('crear')">Crear madre</button>}
+  @if (esPersonal() || esSupervisor()){<button type="button" (click)="cambiarVista('actualizar')">Actualizar madre</button>}
+  @if (esPersonal() || esSupervisor()){<button type="button" (click)="cambiarVista('eliminar')">Eliminar madre</button>}
 </div>
 
 <hr>
@@ -39,7 +39,7 @@
 }
 
 @if (vista() === 'crear') {
-  <h2>Nueva Localidad</h2>
+  <h2>Crear nueva madre</h2>
   <form (ngSubmit)="crearMadre()">
     <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre" required>
     <input type="text" [(ngModel)]="cui" name="cui" placeholder="CUI" required>
@@ -81,11 +81,11 @@
 }
 
 @if (vista() === 'eliminar') {
-  <h2>Eliminar Localidad</h2>
+  <h2>Eliminar madre</h2>
   <form (ngSubmit)="eliminarMadre()">
         <select [(ngModel)]="idSeleccionado" name="idEliminar" required>
           <option [ngValue]="null" disabled>
-            Seleccione una localidad
+            Seleccione una madre
           </option>
 
           @for (madre of madres(); track madre.id) {

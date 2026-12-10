@@ -6,6 +6,9 @@ import { LocalidadService } from '../../../services/vacunacion/localidad';
 import { LocalidadModel } from '../../../models/localidad';
 import { signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { computed } from '@angular/core';
+import { AuthService } from '../../../services/accounts/auth';
+import { Rol } from '../../../models/usuario';
 
 @Component({
   imports: [FormsModule],
@@ -16,6 +19,7 @@ import { FormsModule } from '@angular/forms';
 export class PersonasaludComponent {
   private PersonalSaludService = inject(PersonalsaludService)
   private LocalidadService = inject(LocalidadService)
+  private auth = inject(AuthService)
   personal = signal<PersonalsaludModel[]>([]);
   localidades = signal<LocalidadModel[]>([]);
   error = signal<string | null>(null);
@@ -24,6 +28,16 @@ export class PersonasaludComponent {
   nombre = '';
   profesion = '';
   localidad = 0;
+
+    esSupervisor = computed(
+    () => this.auth.perfil()?.rol === Rol.SUPERVISOR
+  );
+  esPersonal = computed(
+    () => this.auth.perfil()?.rol === Rol.PERSONAL_SALUD
+  );
+  esFamiliar = computed(
+    () => this.auth.perfil()?.rol === Rol.FAMILIAR
+  );
 
   cambiarVista(nuevaVista: 'listar' | 'crear' | 'actualizar' | 'eliminar') {
     this.error.set(null); // Limpia errores anteriores al cambiar de pestaña

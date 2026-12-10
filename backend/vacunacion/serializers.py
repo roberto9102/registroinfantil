@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from .models import *
 from accounts.models import *
+from .services.esquema import esquema_al_dia
 
 class ScopedFieldsMixin:
     scoped_fields = {}  # {'nombre_campo': funcion_de_scope}
@@ -126,6 +127,12 @@ class NinoSerializer(ScopedFieldsMixin, serializers.ModelSerializer):
         'localidad': localidades_visibles,
         'madre': madres_visibles,
     }
+
+    esquema_al_dia = serializers.SerializerMethodField()
+
+    def get_esquema_al_dia(self, obj : Nino):
+        return esquema_al_dia(obj)
+    
     class Meta:
         model = Nino 
         fields = [
@@ -139,9 +146,9 @@ class NinoSerializer(ScopedFieldsMixin, serializers.ModelSerializer):
             'localidad_nombre', #read
             'madre',
             'madre_nombre', #read
-            'esquema_completo' #read
+            'esquema_al_dia' #read
         ]
-        read_only_fields = ['id','esquema_completo']
+        read_only_fields = ['id','esquema_al_dia']
 
 class PersonalSaludSerializer(serializers.ModelSerializer):
     localidad_nombre = serializers.CharField(source='localidad.nombre',read_only=True)

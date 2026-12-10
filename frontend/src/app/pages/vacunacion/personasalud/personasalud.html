@@ -5,10 +5,10 @@
 }
 
 <div class="acciones">
-  <button type="button" (click)="cambiarVista('listar')">Mostrar personal de salud</button>
-  <button type="button" (click)="cambiarVista('crear')">Crear personal de salud</button>
-  <button type="button" (click)="cambiarVista('actualizar')">Actualizar personal de salud</button>
-  <button type="button" (click)="cambiarVista('eliminar')">Eliminar personal de salud</button>
+  @if (esPersonal() ||esSupervisor()){<button type="button" (click)="cambiarVista('listar')">Mostrar personal de salud</button>}
+  @if (esSupervisor()){<button type="button" (click)="cambiarVista('crear')">Crear personal de salud</button>}
+  @if (esSupervisor()){<button type="button" (click)="cambiarVista('actualizar')">Actualizar personal de salud</button>}
+  @if (esSupervisor()){<button type="button" (click)="cambiarVista('eliminar')">Eliminar personal de salud</button>}
 </div>
 
 <hr>
@@ -37,7 +37,7 @@
 }
 
 @if (vista() === 'crear') {
-  <h2>Nueva Localidad</h2>
+  <h2>Nueva personal de salud</h2>
   <form (ngSubmit)="crearPersonalSalud()">
     <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre" required>
         <select [(ngModel)]="profesion" name="profesion" required>

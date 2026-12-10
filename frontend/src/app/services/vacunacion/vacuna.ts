@@ -12,16 +12,16 @@ export class VacunaService {
     return this.http.get<VacunaModel[]>(this.apiUrl);
   }
 
-  get(id : number) : Observable<VacunaModel[]>{
-    return this.http.get<VacunaModel[]>(`${this.apiUrl}${id}/`);
+  get(id : number) : Observable<VacunaModel>{
+    return this.http.get<VacunaModel>(`${this.apiUrl}${id}/`);
   }
 
   create(datos: VacunaCreate) {
     return this.http.post<VacunaModel>(this.apiUrl, datos);
   }
 
-  update(id : number, datos : Partial<VacunaCreate>) : Observable<VacunaCreate[]>{
-    return this.http.patch<VacunaCreate[]>(`${this.apiUrl}${id}/`, datos);      
+  update(id : number, datos : Partial<VacunaCreate>) : Observable<VacunaCreate>{
+    return this.http.patch<VacunaCreate>(`${this.apiUrl}${id}/`, datos);      
   }
   
   delete(id : number) : Observable<void>{

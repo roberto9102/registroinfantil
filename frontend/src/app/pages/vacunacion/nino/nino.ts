@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NinoModel, NinoCreate } from '../../../models/nino';
+import { NinoModel, NinoCreate, esquema_al_dia, VacunaPendiente } from '../../../models/nino';
 import { inject } from '@angular/core';
 import { NinoService } from '../../../services/vacunacion/nino';
 import { MadreModel } from '../../../models/madre';
@@ -8,6 +8,10 @@ import { MadreService } from '../../../services/vacunacion/madre';
 import { Observable } from 'rxjs';
 import { LocalidadService } from '../../../services/vacunacion/localidad';
 import { LocalidadModel } from '../../../models/localidad';
+import { computed } from '@angular/core';
+import { Rol } from '../../../models/usuario';
+import { AuthService } from '../../../services/accounts/auth';
+
 /* 
 cambiar para que cuando un personal cree un nino no le aparezca lodalidad y le ponga por defecto la que esta
 */
@@ -22,6 +26,7 @@ export class NinoComponent {
   private ninoService = inject(NinoService)
   private madreService = inject(MadreService)
   private localidadService = inject(LocalidadService)
+  private auth = inject(AuthService)
   ninos = signal<NinoModel[]> ([])
   madres = signal<MadreModel[]> ([])
   localidades = signal<LocalidadModel[]> ([])
@@ -36,6 +41,16 @@ export class NinoComponent {
   localidad = 0;
   madre = 0;
   esquema_completo = false
+
+  esSupervisor = computed(
+    () => this.auth.perfil()?.rol === Rol.SUPERVISOR
+  );
+  esPersonal = computed(
+    () => this.auth.perfil()?.rol === Rol.PERSONAL_SALUD
+  );
+  esFamiliar = computed(
+    () => this.auth.perfil()?.rol === Rol.FAMILIAR
+  );
 
     cambiarVista(nuevaVista: 'listar' | 'crear' | 'actualizar' | 'eliminar') {
     this.error.set(null); // Limpia errores anteriores al cambiar de pestaña

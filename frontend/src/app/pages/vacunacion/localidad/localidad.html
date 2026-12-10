@@ -5,10 +5,10 @@
 }
 
 <div class="acciones">
-  <button type="button" (click)="cambiarVista('listar')">Mostrar localidades</button>
-  <button type="button" (click)="cambiarVista('crear')">Crear localidad</button>
-  <button type="button" (click)="cambiarVista('actualizar')">Actualizar localidad</button>
-  <button type="button" (click)="cambiarVista('eliminar')">Eliminar localidad</button>
+  @if (esPersonal() ||esSupervisor()){<button type="button" (click)="cambiarVista('listar')">Mostrar localidades</button>}
+  @if (esSupervisor()){<button type="button" (click)="cambiarVista('crear')">Crear localidad</button>}
+  @if (esSupervisor()){<button type="button" (click)="cambiarVista('actualizar')">Actualizar localidad</button>}
+  @if (esSupervisor()){<button type="button" (click)="cambiarVista('eliminar')">Eliminar localidad</button>}
 </div>
 
 <hr>

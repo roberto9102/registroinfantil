@@ -1,1 +1,140 @@
-<p>usuario works!</p>
+<h1>Usuarios</h1>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<div class="acciones">
+  <button type="button" (click)="cambiarVista('listar')">Mostrar usuarios</button>
+  <button type="button" (click)="cambiarVista('crear')">Crear usuario</button>
+  <button type="button" (click)="cambiarVista('actualizar')">Actualizar usuario</button>
+  <button type="button" (click)="cambiarVista('eliminar')">Eliminar usuario</button>
+</div>
+
+<hr>
+
+@if (vista() === 'listar') {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>username</th>
+        <th>rol</th>
+        <th>nombre del personal</th>
+        <th>nombre de la madre</th>
+        <th>usuario activo</th>
+        <th>fecha de creacion</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (u of usuarios(); track u.id) {
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.rol }}</td>
+          <td>{{ u.personal_nombre }}</td>
+          <td>{{ u.madre_nombre }}</td>
+          <td>{{ u.is_active }}</td>
+          <td>{{ u.date_joined }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+@if (vista() === 'crear') {
+  <h2>Nuevo usuario</h2>
+  <form (ngSubmit)="crearUsuario()">
+    <input type="text" [(ngModel)]="username" name="username" placeholder="usuario" required>
+    <input type="text" [(ngModel)]="password" name="password" placeholder="contrasena" required>
+  <select [(ngModel)]="rol" name="rol">
+    <option [ngValue]="0" disabled>Seleccione un rol</option>
+    <option [ngValue]="Rol.FAMILIAR">Familiar</option>
+    <option [ngValue]="Rol.PERSONAL_SALUD">Personal de salud</option>
+    <option [ngValue]="Rol.SUPERVISOR">Supervisor</option>
+  </select>
+    <select [(ngModel)]="personal" name="personal" required>
+          <option [ngValue]="0" disabled>
+            Seleccione al personal
+          </option>
+          @for (p of personales(); track p.id) {
+            <option [ngValue]="p.id">
+              {{ p.id }} - {{ p.nombre }}
+            </option>
+          }
+      </select>
+        <select [(ngModel)]="madre" name="madre" required>
+          <option [ngValue]="0" disabled>
+            Seleccione una madre
+          </option>
+          @for (madre of madres(); track madre.id) {
+            <option [ngValue]="madre.id">
+              {{ madre.id }} - {{ madre.nombre }}
+            </option>
+          }
+      </select>
+    <button type="submit">Guardar</button>
+  </form>
+}
+
+@if (vista() === 'actualizar') {
+  <h2>Actualizar un usuario</h2>
+  <form (ngSubmit)="actualizarUsuario()">
+      <select [(ngModel)]="idSeleccionado" name="id" required>
+          <option [ngValue]="0" disabled>
+            Seleccione un usuario
+          </option>
+          @for (u of usuarios(); track u.id) {
+            <option [ngValue]="u.id">
+              {{ u.id }} - {{ u.username }}
+            </option>
+          }
+      </select>
+    <input type="text" [(ngModel)]="username" name="usernam" placeholder="Nuevo username">
+    <input type="text" [(ngModel)]="password" name="password" placeholder="Nuevo contrasena">
+    <select [(ngModel)]="rol" name="rol">
+      <option [ngValue]="0" disabled>Seleccione un rol</option>
+      <option [ngValue]="Rol.FAMILIAR">Familiar</option>
+      <option [ngValue]="Rol.PERSONAL_SALUD">Personal de salud</option>
+      <option [ngValue]="Rol.SUPERVISOR">Supervisor</option>
+    </select>
+        <select [(ngModel)]="personal" name="personal">
+          <option [ngValue]="0" disabled>
+            Seleccione al personal
+          </option>
+          @for (p of personales(); track p.id) {
+            <option [ngValue]="p.id">
+              {{ p.id }} - {{ p.nombre }}
+            </option>
+          }
+      </select>
+        <select [(ngModel)]="madre" name="madre">
+          <option [ngValue]="0" disabled>
+            Seleccione una madre
+          </option>
+          @for (madre of madres(); track madre.id) {
+            <option [ngValue]="madre.id">
+              {{ madre.id }} - {{ madre.nombre }}
+            </option>
+          }
+      </select>
+    <button type="submit">Actualizar</button>
+  </form>
+}
+
+@if (vista() === 'eliminar') {
+  <h2>Eliminar usuario</h2>
+  <form (ngSubmit)="eliminarUsuario()">
+        <select [(ngModel)]="idSeleccionado" name="idEliminar" required>
+          <option [ngValue]="0" disabled>
+            Seleccione un usuario
+          </option>
+          @for (u of usuarios(); track u.id) {
+            <option [ngValue]="u.id">
+              {{ u.id }} - {{ u.username }}
+            </option>
+          }
+      </select>
+    <button type="submit">Eliminar</button>
+  </form>
+}

@@ -14,16 +14,16 @@ export class NinoService {
         return this.http.get<NinoModel[]>(this.apiUrl);
     }
 
-    get(id : number) : Observable<NinoModel[]>{
-        return this.http.get<NinoModel[]>(`${this.apiUrl}${id}/`);
+    get(id : number) : Observable<NinoModel>{
+        return this.http.get<NinoModel>(`${this.apiUrl}${id}/`);
     }
 
-    create (datos : NinoCreate) : Observable<NinoCreate[]>{
-        return this.http.post<NinoCreate[]>(this.apiUrl, datos);
+    create (datos : NinoCreate) : Observable<NinoCreate>{
+        return this.http.post<NinoCreate>(this.apiUrl, datos);
     }
 
-    update(id : number, datos : Partial<NinoCreate>) : Observable<NinoCreate[]>{
-        return this.http.patch<NinoCreate[]>(`${this.apiUrl}${id}/`, datos);
+    update(id : number, datos : Partial<NinoCreate>) : Observable<NinoCreate>{
+        return this.http.patch<NinoCreate>(`${this.apiUrl}${id}/`, datos);
     }
 
     delete(id : number) : Observable<void>{

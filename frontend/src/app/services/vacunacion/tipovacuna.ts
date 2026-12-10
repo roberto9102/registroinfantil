@@ -14,16 +14,16 @@ export class TipovacunaService {
             return this.http.get<TipovacunaModel[]>(this.apiUrl);
         }
     
-        get(id : number) : Observable<TipovacunaModel[]>{
-            return this.http.get<TipovacunaModel[]>(`${this.apiUrl}${id}/`);
+        get(id : number) : Observable<TipovacunaModel>{
+            return this.http.get<TipovacunaModel>(`${this.apiUrl}${id}/`);
         }
     
-        create (datos : TipovacunaCreate) : Observable<TipovacunaCreate[]>{
-            return this.http.post<TipovacunaCreate[]>(this.apiUrl, datos);
+        create (datos : TipovacunaCreate) : Observable<TipovacunaCreate>{
+            return this.http.post<TipovacunaCreate>(this.apiUrl, datos);
         }
     
-        update(id : number, datos : Partial<TipovacunaCreate>) : Observable<TipovacunaCreate[]>{
-            return this.http.patch<TipovacunaCreate[]>(`${this.apiUrl}${id}/`, datos);
+        update(id : number, datos : Partial<TipovacunaCreate>) : Observable<TipovacunaCreate>{
+            return this.http.patch<TipovacunaCreate>(`${this.apiUrl}${id}/`, datos);
         }
     
         delete(id : number) : Observable<void>{
