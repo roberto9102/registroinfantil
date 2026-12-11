@@ -45,7 +45,7 @@
     <input type="text" [(ngModel)]="cui" name="cui" placeholder="CUI" required>
     <input type="text" [(ngModel)]="telefono" name="telefono" placeholder="Telefono">
     <input type="date" [(ngModel)]="fecha_nacimiento" name="fechaNacimiento" placeholder="fecha de nacimiento" required/>
-    <select [(ngModel)]="localidad" name="localidad" required>
+    @if (esSupervisor()){<select [(ngModel)]="localidad" name="localidad" required>
           <option [ngValue]="null" disabled>
             Seleccione una localidad
           </option>
@@ -54,7 +54,7 @@
               {{ localidad.id }} - {{ localidad.nombre }}
             </option>
           }
-      </select>
+      </select>}
     <button type="submit">Guardar</button>
   </form>
 }

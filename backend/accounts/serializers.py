@@ -3,7 +3,7 @@ from .models import Usuario
 from django.contrib.auth.password_validation import validate_password
 
 class MeSerializer(serializers.ModelSerializer):
-    personal_localidad_id = serializers.CharField(source='personal.localidad.id',read_only=True)
+    personal_localidad_id = serializers.IntegerField(source='personal.localidad.id',read_only=True)
     class Meta:
         model = Usuario
         fields = [

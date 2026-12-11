@@ -77,19 +77,28 @@ export class MadreComponent {
   }
 
   crearMadre() {
+    const perfil = this.auth.perfil()
+    if(!perfil) return
+    let localidad: number;
+    if (perfil.rol === Rol.SUPERVISOR) {
+      localidad = this.localidad; 
+    } else {
+      if (!perfil.personal_localidad_id) return;
+      localidad = perfil.personal_localidad_id;
+    }
     const payload: MadreCreate = {
       nombre: this.nombre,      
       cui: this.cui,
       fecha_nacimiento: this.fecha_nacimiento,
       telefono: this.telefono,
-      localidad: this.localidad,
+      localidad: localidad,
   };
     this.MadreService.create(payload).subscribe({
       next: () => {
         this.limpiarFormulario();
         this.cambiarVista('listar'); 
       },
-      error: () => this.error.set('Error al crear al familiar')
+      error: (err) => this.error.set(JSON.stringify(err.error))
     });
   }
 

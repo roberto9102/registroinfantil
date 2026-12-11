@@ -70,7 +70,7 @@
     <option value="femenino">Femenino</option>
     </select>
     <input type="date" [(ngModel)]="fecha_nacimiento" name="fechaNacimiento" placeholder="fecha de nacimiento" required/>
-    <select [(ngModel)]="localidad" name="localidad" required>
+    @if (esSupervisor()){<select [(ngModel)]="localidad" name="localidad" required>
           <option [ngValue]="null" disabled>
             Seleccione una localidad
           </option>
@@ -79,7 +79,7 @@
               {{ localidad.id }} - {{ localidad.nombre }}
             </option>
           }
-      </select>
+      </select>}
         <select [(ngModel)]="madre" name="madre" required>
           <option [ngValue]="null" disabled>
             Seleccione una madre

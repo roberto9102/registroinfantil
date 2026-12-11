@@ -46,15 +46,15 @@
   <h2>Nuevo usuario</h2>
   <form (ngSubmit)="crearUsuario()">
     <input type="text" [(ngModel)]="username" name="username" placeholder="usuario" required>
-    <input type="text" [(ngModel)]="password" name="password" placeholder="contrasena" required>
+    <input type="password" [(ngModel)]="password" name="password" placeholder="contrasena" required>
   <select [(ngModel)]="rol" name="rol">
     <option [ngValue]="0" disabled>Seleccione un rol</option>
     <option [ngValue]="Rol.FAMILIAR">Familiar</option>
     <option [ngValue]="Rol.PERSONAL_SALUD">Personal de salud</option>
     <option [ngValue]="Rol.SUPERVISOR">Supervisor</option>
   </select>
-    <select [(ngModel)]="personal" name="personal" required>
-          <option [ngValue]="0" disabled>
+    @if(rol === Rol.PERSONAL_SALUD || rol === Rol.SUPERVISOR){<select [(ngModel)]="personal" name="personal" required>
+          <option [ngValue]="null" disabled>
             Seleccione al personal
           </option>
           @for (p of personales(); track p.id) {
@@ -62,9 +62,9 @@
               {{ p.id }} - {{ p.nombre }}
             </option>
           }
-      </select>
-        <select [(ngModel)]="madre" name="madre" required>
-          <option [ngValue]="0" disabled>
+      </select>}
+      @if(rol === Rol.FAMILIAR){<select [(ngModel)]="madre" name="madre" required>
+          <option [ngValue]="null" disabled>
             Seleccione una madre
           </option>
           @for (madre of madres(); track madre.id) {
@@ -72,7 +72,7 @@
               {{ madre.id }} - {{ madre.nombre }}
             </option>
           }
-      </select>
+      </select>}
     <button type="submit">Guardar</button>
   </form>
 }
@@ -90,15 +90,15 @@
             </option>
           }
       </select>
-    <input type="text" [(ngModel)]="username" name="usernam" placeholder="Nuevo username">
-    <input type="text" [(ngModel)]="password" name="password" placeholder="Nuevo contrasena">
+    <input type="text" [(ngModel)]="username" name="username" placeholder="Nuevo username">
+    <input type="password" [(ngModel)]="password" name="password" placeholder="Nuevo contrasena">
     <select [(ngModel)]="rol" name="rol">
       <option [ngValue]="0" disabled>Seleccione un rol</option>
       <option [ngValue]="Rol.FAMILIAR">Familiar</option>
       <option [ngValue]="Rol.PERSONAL_SALUD">Personal de salud</option>
       <option [ngValue]="Rol.SUPERVISOR">Supervisor</option>
     </select>
-        <select [(ngModel)]="personal" name="personal">
+      @if(rol === Rol.PERSONAL_SALUD || rol === Rol.SUPERVISOR){<select [(ngModel)]="personal" name="personal">
           <option [ngValue]="0" disabled>
             Seleccione al personal
           </option>
@@ -107,8 +107,8 @@
               {{ p.id }} - {{ p.nombre }}
             </option>
           }
-      </select>
-        <select [(ngModel)]="madre" name="madre">
+      </select>}
+      @if(rol === Rol.FAMILIAR){<select [(ngModel)]="madre" name="madre">
           <option [ngValue]="0" disabled>
             Seleccione una madre
           </option>
@@ -117,7 +117,13 @@
               {{ madre.id }} - {{ madre.nombre }}
             </option>
           }
-      </select>
+      </select>}
+      <mat-checkbox
+        [(ngModel)]="is_active"
+        name="is_active"
+      >
+        Usuario activo
+      </mat-checkbox>
     <button type="submit">Actualizar</button>
   </form>
 }

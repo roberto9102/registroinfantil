@@ -9,9 +9,11 @@ import { Rol } from '../../../models/usuario';
 import { Observable } from 'rxjs';
 import { MadreModel } from '../../../models/madre';
 import { PersonalsaludModel } from '../../../models/personalsalud';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
-  imports: [FormsModule],
+  standalone : true,
+  imports: [FormsModule, MatCheckboxModule],
   selector: 'app-usuario',
   styleUrl: './usuario.css',
   templateUrl: './usuario.html',
@@ -28,8 +30,8 @@ export class UsuarioComponent {
   vista = signal<'listar' | 'crear' | 'actualizar' | 'eliminar'>('listar');
   idSeleccionado: number | null = null;
   username = ''
-  madre = 0
-  personal = 0
+  madre: number | null = null;
+  personal:  number | null = null;
   is_active = true 
   rol : Rol = Rol.FAMILIAR
   password = ""
@@ -83,10 +85,10 @@ export class UsuarioComponent {
         is_active : true,
         rol : this.rol
       }
-    if(this.madre > 0 && this.personal === 0){
+    if(this.madre && this.personal === null){
       payload.madre = this.madre
     } 
-    if(this.personal > 0 && this.madre === 0){
+    if(this.personal && this.madre === null){
       payload.personal = this.personal
     } 
     this.UsuarioService.create(payload).subscribe({
@@ -107,10 +109,10 @@ export class UsuarioComponent {
     if(this.password?.trim()){
       payload.password = this.password.trim()
     } 
-    if(this.madre > 0 && this.personal === 0){
+    if(this.madre && this.personal === null){
       payload.madre = this.madre
     } 
-    if(this.personal > 0 && this.madre === 0){
+    if(this.personal && this.madre === null){
       payload.personal = this.personal
     } 
     if(this.is_active !== undefined){

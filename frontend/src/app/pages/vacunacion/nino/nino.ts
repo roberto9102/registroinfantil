@@ -12,9 +12,6 @@ import { computed } from '@angular/core';
 import { Rol } from '../../../models/usuario';
 import { AuthService } from '../../../services/accounts/auth';
 
-/* 
-cambiar para que cuando un personal cree un nino no le aparezca lodalidad y le ponga por defecto la que esta
-*/
 
 @Component({
   imports: [FormsModule],
@@ -92,13 +89,22 @@ export class NinoComponent {
   }
 
   crearNino (){
+    const perfil = this.auth.perfil()
+    if(!perfil) return
+    let localidad: number;
+    if (perfil.rol === Rol.SUPERVISOR) {
+      localidad = this.localidad; 
+    } else {
+      if (!perfil.personal_localidad_id) return;
+      localidad = perfil.personal_localidad_id;
+    }
         const payload: NinoCreate = {
             nombre : this.nombre,
             apellido : this.apellido,
             cui : this.cui,
             fecha_nacimiento : this.fecha_nacimiento,
             sexo : this.sexo,
-            localidad : this.localidad,
+            localidad : localidad ,
             madre : this.madre
         };
 
